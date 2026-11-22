@@ -2,7 +2,12 @@ import fetch from "node-fetch";
 
 // Function to send message to Discord webhook
 export async function sendDiscordNotification(leadData: { name: string; email_from: string; description: string; expected_revenue: number; }) {
-  const webhookUrl = 'https://discord.com/api/webhooks/1354590357748322409/emgZ8GvXoctzeIG0E1K3aU0uj7Rr-MQ2juNG4qJPhI1F4sAzCQi7riRKL2c1I3oT1oCE'; // Replace with your Discord webhook URL
+  // Read at runtime from NUXT_DISCORD_WEBHOOK_URL (never hardcode the URL: the repo is public)
+  const webhookUrl = useRuntimeConfig().discordWebhookUrl;
+  if (!webhookUrl) {
+    console.warn("Discord webhook not configured (NUXT_DISCORD_WEBHOOK_URL); skipping notification");
+    return;
+  }
 
   const message = {
     username: "Offload Lead Bot",
