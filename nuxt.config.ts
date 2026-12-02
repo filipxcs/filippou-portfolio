@@ -19,6 +19,10 @@ export default defineNuxtConfig({
   hub: {
     cache: true,
   },
+  runtimeConfig: {
+    // Server-only; set via NUXT_DISCORD_WEBHOOK_URL (.dev.vars locally, Cloudflare secret in production)
+    discordWebhookUrl: '',
+  },
   nitro: {
     preset: 'cloudflare-pages',
     // Render the home page once at build time. It then ships as dist/index.html and is excluded
