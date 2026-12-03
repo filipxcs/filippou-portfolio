@@ -52,7 +52,12 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the inline script adds the `js` class before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Scroll reveals only hide content when JS runs; without JS everything renders visible. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <script
           type="application/ld+json"

@@ -3,10 +3,9 @@ import CountUp from '@/components/CountUp'
 import { ArrowRight, ArrowUpRight, Download, Mail, Phone } from '@/components/Icons'
 import Reveal from '@/components/Reveal'
 import ScrollProgress from '@/components/ScrollProgress'
-import ScrollVelocity from '@/components/ScrollVelocity'
+import SkillsMarquee from '@/components/SkillsMarquee'
 import SpotlightCard from '@/components/SpotlightCard'
 import { currentRole, education, experience, profile, projects, skills, stats } from '@/data/cv'
-import { EASE_OUT } from '@/lib/motion'
 
 const NAV = [
   { href: '#work', label: 'Work' },
@@ -134,13 +133,8 @@ export default function Home() {
                   key={line}
                   as="span"
                   text={line}
-                  trigger="load"
-                  animateBy="words"
                   delay={60}
-                  stepDuration={0.8}
-                  animationFrom={{ opacity: 0, y: 36 }}
-                  animationTo={[{ opacity: 1, y: 0 }]}
-                  easing={[...EASE_OUT]}
+                  startDelay={i * 180}
                   className={i === 1 ? 'text-accent' : undefined}
                 />
               ))}
@@ -154,7 +148,7 @@ export default function Home() {
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
                     <span className="block text-[clamp(2.5rem,2rem+2vw,3.5rem)] leading-none tracking-[-0.05em]">
-                      <CountUp from={s.from} to={s.value} suffix={s.suffix} duration={1.4} />
+                      <CountUp from={s.from} to={s.value} suffix={s.suffix} duration={1.4} delay={0.3 + i * 0.06} />
                     </span>
                     <span aria-hidden="true" className="mt-2 block text-sm text-muted">
                       {s.label}
@@ -195,16 +189,7 @@ export default function Home() {
       </div>
 
       {/* ---------- Skills marquee (full bleed) ---------- */}
-      <div aria-hidden="true" className="overflow-hidden border-y border-line bg-ink py-6 text-paper md:py-8">
-        <ScrollVelocity
-          texts={[marquee.join('  ·  ')]}
-          velocity={40}
-          numCopies={3}
-          fontSize="clamp(1.75rem, 1rem + 3vw, 3.5rem)"
-          fontWeight={400}
-          scrollerStyle={{ letterSpacing: '-0.04em' }}
-        />
-      </div>
+      <SkillsMarquee items={marquee} />
 
       <div className="mx-auto w-[min(100%-2rem,90rem)] lg:grid lg:grid-cols-[19rem_1fr] lg:gap-16 xl:gap-24">
         <div className="hidden lg:block" />

@@ -209,7 +209,8 @@ export default function CountUp({
   const startedRef = useRef(false);
   const runningRef = useRef(false);
   const [play, setPlay] = useState<Play | null>(null);
-  const isInView = useInView(ref, { once: true, margin: '0px' });
+  // Site change: start only once half of the number is on screen (was: any pixel).
+  const isInView = useInView(ref, { once: true, amount: 0.5 });
   const active = trigger === 'load' || isInView;
   const compact = format === 'compact';
   const places = decimals ?? Math.max(getDecimalPlaces(from), getDecimalPlaces(to));
@@ -231,7 +232,9 @@ export default function CountUp({
     return buildRoll(a, b, !!play?.spin, { compact, decimals, places, separator });
   }, [mode, play, startValue, endValue, compact, decimals, places, separator]);
 
-  const [initialText] = useState(() => formatValue(startValue));
+  // Site change: the server HTML carries the final number (correct without JS and for crawlers);
+  // the start value is only put in place after hydration, right before the count runs.
+  const [initialText] = useState(() => formatValue(endValue));
   const latestRef = useRef<Live | null>(null);
 
   useIsoLayoutEffect(() => {
@@ -248,11 +251,12 @@ export default function CountUp({
   });
 
   useIsoLayoutEffect(() => {
-    if (!startedRef.current) valueRef.current = startValue;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (!startedRef.current) valueRef.current = reduce ? endValue : startValue;
     if (mode === 'count' && !runningRef.current && textRef.current) {
       textRef.current.textContent = formatValue(valueRef.current);
     }
-  }, [mode, startValue, formatValue]);
+  }, [mode, startValue, endValue, formatValue]);
 
   useEffect(() => {
     if (!active || !startWhen) return;

@@ -1,8 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
-import { EASE_OUT, REVEAL_DURATION, STAGGER } from '@/lib/motion'
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from 'react'
+import { STAGGER } from '@/lib/motion'
 
 type Props = {
   children: ReactNode
@@ -16,18 +15,37 @@ type Props = {
 
 /**
  * Scroll reveal: fades in and rises 24px once, when 15% of the element is on screen.
- * Reduced motion: opacity only, no movement.
+ * The server HTML is visible as-is: the hidden start state only applies under `html.js`
+ * (set by an inline script in app/layout.tsx), so the page reads fine without JavaScript.
+ * Styles live in app/globals.css ([data-reveal]); reduced motion there = opacity only.
  */
 export default function Reveal({ children, className, index = 0, delay = 0, as = 'div' }: Props) {
-  const reduce = useReducedMotion()
-  const Tag = motion[as]
+  const Tag = as as ElementType
+  const ref = useRef<HTMLElement>(null)
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.15 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <Tag
+      ref={ref}
+      data-reveal={shown ? 'in' : ''}
       className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: reduce ? 0.3 : REVEAL_DURATION, ease: EASE_OUT, delay: delay + index * STAGGER }}
+      style={{ '--reveal-delay': `${delay + index * STAGGER}s` } as CSSProperties}
     >
       {children}
     </Tag>

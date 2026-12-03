@@ -25,7 +25,7 @@ bun run typecheck    # tsc --noEmit
 | `app/robots.ts`, `app/sitemap.ts` | `robots.txt` and `sitemap.xml` (static). |
 | `app/globals.css` | Tailwind theme (colours, Safiro font) and the motion tokens `--ease-out` / `--ease-in-out`. |
 | `lib/motion.ts` | The same easing tokens for Motion, reveal duration and stagger. |
-| `components/Reveal.tsx`, `ScrollProgress.tsx` | Scroll reveal and the reading-progress bar. |
+| `components/Reveal.tsx`, `ScrollProgress.tsx`, `SkillsMarquee.tsx` | Scroll reveal (hides content only under `html.js`, so the page reads fine without JS), the reading-progress bar, and the skills ticker with its Pause button. |
 | `components/BlurText.tsx`, `CountUp.tsx`, `ScrollVelocity.tsx`, `SpotlightCard.tsx` | React Bits components (added with `bunx --bun shadcn@latest add https://reactbits.dev/r/<Name>-TS-TW`), patched for this site: see the `Site change` comments. |
 | `public/` | CV PDF, OG image, favicon, icon, fonts, images. |
 

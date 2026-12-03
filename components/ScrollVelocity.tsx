@@ -33,6 +33,7 @@ interface VelocityTextProps {
   scrollerStyle?: React.CSSProperties;
   separator?: React.ReactNode;
   pauseOnHover: boolean;
+  paused: boolean;
   hoveredRef: React.RefObject<boolean>;
   skewWithVelocity: number;
   scaleWithVelocity: number;
@@ -59,6 +60,8 @@ interface ScrollVelocityProps {
   scrollerStyle?: React.CSSProperties;
   separator?: React.ReactNode;
   pauseOnHover?: boolean;
+  /** Site change: external pause (e.g. a pause button or keyboard focus); eases to a stop like hover. */
+  paused?: boolean;
   fadeEdges?: boolean;
   skewWithVelocity?: number;
   scaleWithVelocity?: number;
@@ -129,6 +132,7 @@ function VelocityText({
   scrollerStyle,
   separator,
   pauseOnHover,
+  paused,
   hoveredRef,
   skewWithVelocity,
   scaleWithVelocity,
@@ -175,8 +179,10 @@ function VelocityText({
 
     const grab = drag.current;
     const seconds = Math.min(delta, 64) / 1000;
-    const targetPace = grab.active || (pauseOnHover && hoveredRef.current) ? 0 : 1;
+    const targetPace = grab.active || paused || (pauseOnHover && hoveredRef.current) ? 0 : 1;
     pace.current += (targetPace - pace.current) * (1 - Math.exp(-delta / 150));
+    // Site change: snap to a full stop so a paused ticker really stands still (no sub-pixel drift).
+    if (targetPace === 0 && pace.current < 0.01) pace.current = 0;
 
     let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
 
@@ -328,6 +334,7 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
   scrollerStyle,
   separator = '',
   pauseOnHover = false,
+  paused = false,
   fadeEdges = false,
   skewWithVelocity = 0,
   scaleWithVelocity = 0,
@@ -367,6 +374,7 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
           scrollerStyle={scrollerStyle}
           separator={separator}
           pauseOnHover={pauseOnHover}
+          paused={paused}
           hoveredRef={hoveredRef}
           skewWithVelocity={skewWithVelocity}
           scaleWithVelocity={scaleWithVelocity}
