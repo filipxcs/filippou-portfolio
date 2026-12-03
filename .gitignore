@@ -1,10 +1,9 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
+# Next.js build output (static export lands in dist/)
 dist
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
 
 # Node dependencies
 node_modules
@@ -17,14 +16,14 @@ logs
 .DS_Store
 .fleet
 .idea
+graphify-out
 
 # Local env files
 .env
 .env.*
 !.env.example
 
-# Cloudflare local secrets
+# Cloudflare local state and secrets
 .dev.vars
 .dev.vars.*
-
 .wrangler
