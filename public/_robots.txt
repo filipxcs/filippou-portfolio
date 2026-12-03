@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-# Sitemap is added by @nuxtjs/robots from site.url in nuxt.config.ts

@@ -1,5 +1,32 @@
 // Single source of truth for the portfolio content.
-// Source: Petros-Filippou-CV-2026 (public/Petros-Filippou-CV-2026.pdf)
+// Source: Petros-Filippou-CV-2026 (public/Petros-Filippou-CV-2026.pdf) and the previous site's project list.
+
+export type Link = { label: string; href: string }
+
+export type Job = {
+  role: string
+  company: string
+  href?: string
+  place?: string
+  period: string
+  points: string[]
+}
+
+export type Project = {
+  name: string
+  description: string
+  stack: string[]
+  image: string
+  href?: string
+  note?: string
+}
+
+export const site = {
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://filippou-portfolio.pages.dev').replace(/\/+$/, ''),
+  title: 'Petros Filippou | Full Stack Developer',
+  description:
+    'Petros Filippou, Full Stack Developer in Thessaloniki. Websites and e-commerce with Vue.js, Nuxt, WordPress and OpenCart, plus solar park SCADA integration.',
+}
 
 export const profile = {
   name: 'Petros Filippou',
@@ -10,14 +37,23 @@ export const profile = {
   phone: '+30 698 862 7133',
   phoneHref: 'tel:+306988627133',
   cv: '/Petros-Filippou-CV-2026.pdf',
+  photo: '/images/petros.webp',
   availability: 'Open to work in Greece and across Europe',
+  headline: ['Websites for businesses.', 'Logic for solar parks.'],
   summary:
     'Full Stack Developer with 6+ years of experience building custom websites, e-commerce extensions and business integrations with Vue.js, WordPress, OpenCart and Moodle LMS. Since 2026 I also work in the energy sector: commissioning solar park equipment, writing Lua logic for energy systems and connecting parks to DEDDIE SCADA.',
   links: [
-    { label: 'GitHub', href: 'https://github.com/filipxcs', icon: 'github' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/petros-filippou-55993b228/', icon: 'linkedin' },
-  ],
-} as const
+    { label: 'GitHub', href: 'https://github.com/filipxcs' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/petros-filippou-55993b228/' },
+  ] satisfies Link[],
+}
+
+// Numbers shown in the hero; each one is stated in the CV.
+export const stats = [
+  { from: 0, value: 6, suffix: '+', label: 'years building for the web' },
+  { from: 0, value: 7, suffix: '', label: 'full websites shipped at CC-LIT SA' },
+  { from: 2019, value: 2026, suffix: '', label: 'from first freelance site to solar parks' },
+]
 
 export const currentRole = {
   role: 'Solar Park Installation & SCADA Integration',
@@ -32,16 +68,14 @@ export const currentRole = {
   tags: ['Elseta WCC Lite', 'Modbus', 'Lua', 'DEDDIE SCADA'],
 }
 
-export const experience = [
+export const experience: Job[] = [
   {
     role: 'Co-Founder',
     company: 'Offload Studio',
     href: 'https://offload.studio',
     place: 'Thessaloniki',
     period: '2025 – present',
-    points: [
-      'Co-founded a web development and design agency delivering modern, responsive websites, branding and visual design.',
-    ],
+    points: ['Co-founded a web development and design agency delivering modern, responsive websites, branding and visual design.'],
   },
   {
     role: 'Full Stack Developer',
@@ -63,6 +97,37 @@ export const experience = [
       'Custom websites with WordPress, OpenCart and Vue.js for small businesses.',
       'FiveM scripts in Lua and JavaScript, including UIs and server-side logic.',
     ],
+  },
+]
+
+export const projects: Project[] = [
+  {
+    name: 'Haris Fish',
+    description: 'Online shop for fresh fish and Greek products, with a mobile ordering flow and checkout.',
+    stack: ['Vue.js', 'Nuxt.js', 'Tailwind', 'shadcn-vue'],
+    image: '/images/projects/harisfish.webp',
+    note: 'Built at Offload Studio',
+  },
+  {
+    name: 'Karemfillis Olives',
+    description: 'Brand site and shop for a family olive producer in Chalkidiki, built around their story and products.',
+    stack: ['WordPress', 'PHP'],
+    image: '/images/projects/karemfillis.webp',
+    href: 'https://karemfillisolives.com/',
+  },
+  {
+    name: 'NetConnect',
+    description: 'Corporate site for a networking solutions provider, with custom service pages and contact flows.',
+    stack: ['OpenCart', 'PHP', 'JavaScript'],
+    image: '/images/projects/netconnect.webp',
+    href: 'https://www.netconnect.gr/',
+  },
+  {
+    name: 'PCShop',
+    description: 'Online store for a local computer shop, with product catalogue, ordering and an admin dashboard.',
+    stack: ['OpenCart', 'PHP', 'JavaScript'],
+    image: '/images/projects/pcshop.webp',
+    href: 'https://www.pcshop.gr/',
   },
 ]
 

@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+/* Safiro (carried over from the previous site, self-hosted in public/fonts) */
+@font-face {
+  font-family: 'Safiro';
+  src: url('/fonts/safiro-regular-webfont.woff2') format('woff2'), url('/fonts/safiro-regular-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Safiro';
+  src: url('/fonts/safiro-semibold-webfont.woff2') format('woff2'), url('/fonts/safiro-semibold-webfont.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Safiro';
+  src: url('/fonts/safiro-bold-webfont.woff2') format('woff2'), url('/fonts/safiro-bold-webfont.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Safiro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-paper: #f6f5f2;
+  --color-card: #ffffff;
+  --color-ink: #0b0b0c;
+  --color-muted: #5f5f66;
+  --color-line: rgb(11 11 12 / 0.1);
+  --color-accent: #ff5a1f;
+  --color-accent-ink: #b33a0b;
+
+  /* Motion tokens: defined once, used everywhere (CSS and Motion via lib/motion.ts). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-light {
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+}
+.btn-on-dark {
+  border: 1px solid rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+.btn .arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+/* ---------- Text link with a drawn underline ---------- */
+.ulink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+}
+.ulink-draw {
+  position: relative;
+}
+.ulink-draw::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.08em;
+  height: 0.06em;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  opacity: 0.4;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 200ms ease;
+}
+
+/* ---------- Project image ---------- */
+.shot {
+  transition: transform 300ms var(--ease-out);
+}
+
+/* Hover motion only where hover is real. */
+@media (hover: hover) and (pointer: fine) {
+  .btn-dark:hover {
+    background: #26262a;
+  }
+  .btn-light:hover {
+    border-color: rgb(11 11 12 / 0.3);
+  }
+  .btn-on-dark:hover {
+    border-color: rgb(255 255 255 / 0.5);
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+  .btn:hover .arrow-up {
+    transform: translate(2px, -2px);
+  }
+  .ulink-draw:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .card:hover .shot {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .btn .arrow,
+  .shot,
+  .ulink-draw::after {
+    transition-property: opacity, background-color, color, border-color;
+  }
+  /* No movement: hover/press keep only their colour and opacity changes. */
+  .btn:active,
+  .btn .arrow,
+  .shot {
+    transform: none !important;
+  }
+  .ulink-draw::after {
+    transform: none !important;
+  }
+}
