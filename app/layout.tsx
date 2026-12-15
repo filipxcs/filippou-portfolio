@@ -55,6 +55,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // suppressHydrationWarning: the inline script adds the `js` class before React hydrates.
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* LCP is the regular-weight hero paragraph: fetch its font in parallel with the CSS, not after it,
+            so the swap to Safiro does not land late and push LCP out. */}
+        <link rel="preload" href="/fonts/safiro-regular-webfont.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* Scroll reveals only hide content when JS runs; without JS everything renders visible. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

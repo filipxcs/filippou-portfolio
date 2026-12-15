@@ -139,12 +139,15 @@ export default function Home() {
                 />
               ))}
             </h1>
-            <Reveal delay={0.35}>
-              <p className="mt-8 max-w-[60ch] text-[1.0625rem] leading-relaxed text-muted md:text-lg">{profile.summary}</p>
-            </Reveal>
+            {/* LCP element: CSS entrance (no JS), so it paints at first paint instead of waiting for hydration. */}
+            <p
+              className="hero-in mt-8 max-w-[60ch] text-[1.0625rem] leading-relaxed text-muted md:text-lg"
+            >
+              {profile.summary}
+            </p>
             <dl className="mt-12 grid grid-cols-1 divide-y divide-line overflow-hidden rounded-3xl border border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {stats.map((s, i) => (
-                <Reveal key={s.label} index={i} delay={0.45} className="p-6">
+                <div key={s.label} className="hero-in p-6" style={{ animationDelay: `${450 + i * 60}ms` }}>
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
                     <span className="block text-[clamp(2.5rem,2rem+2vw,3.5rem)] leading-none tracking-[-0.05em]">
@@ -154,7 +157,7 @@ export default function Home() {
                       {s.label}
                     </span>
                   </dd>
-                </Reveal>
+                </div>
               ))}
             </dl>
           </section>

@@ -73,7 +73,8 @@
     transform: translateY(0.4em);
   }
 }
-.word-in {
+.word-in,
+.hero-in {
   animation: word-in 800ms var(--ease-out) both;
 }
 
@@ -193,7 +194,8 @@
       opacity: 0;
     }
   }
-  .word-in {
+  .word-in,
+  .hero-in {
     animation-name: word-fade;
   }
   .js [data-reveal] {
